@@ -3,6 +3,7 @@ import java.util.List;
 
 import com.github.msx80.omicron.api.Sys;
 import com.github.msx80.omicron.basicutils.Colors;
+import com.github.msx80.omicron.basicutils.ShapeDrawer;
 import com.github.msx80.turnsofwar.TurnsOfWar;
 import com.github.msx80.turnsofwar.animations.Animation.FrameAction;
 import com.github.msx80.turnsofwar.animations.EasingFunctions.Easing;
@@ -117,14 +118,34 @@ public class AnimationFactory {
             },
             30,         // Duration in frames
             EasingFunctions.LINEAR, // Linear movement
-            () -> {     // OnStart callback for SFX
+            null
+        );
+        spellProjectile.setOnBegin(() -> {     // OnStart callback for SFX
                 if (isGood) {
                     UtilsToCleanup.sfx(4);
                 } else {
                     UtilsToCleanup.sfx(11);
                 }
+            });
+		return spellProjectile;
+	}
+    
+	public static IAnimation makeLaserAnim(Unit src, Coord target, boolean isGood) {
+        // 1. Create the projectile animation
+        IAnimation spellProjectile = new Animation(
+            (perc, time) -> {
+            	ShapeDrawer.line((src.x)*16+4, (src.y)*16+4, (target.x)*16+4, (target.y)*16+4, 0, Colors.BLUE);
+            },
+            30,         // Duration in frames
+            EasingFunctions.LINEAR // Linear movement
+            , null
+        ).setOnBegin(() -> {     // OnStart callback for SFX
+            if (isGood) {
+                UtilsToCleanup.sfx(12);
+            } else {
+                UtilsToCleanup.sfx(13);
             }
-        );
+        });
 		return spellProjectile;
 	}
     
