@@ -49,10 +49,10 @@ jobs:
         name: 'turnsofwar-desktop.jar'
         path: Omicron/wrappers/desktop-wrapper/target/turnsofwar-desktop.jar
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-    - name: Install android sdk packages        
+      uses: android-actions/setup-android@v4
+    - name: Install android sdk packages
       run: |
-        sdkmanager "build-tools;33.0.2" "platforms;android-26"        
+        sdkmanager "build-tools;33.0.2" "platforms;android-26"
     - name: Build android
       run: |
         cd Omicron/wrappers/android-wrapper
@@ -77,7 +77,7 @@ jobs:
     - uses: actions/upload-artifact@v4
       with:
         name: turnsofwar.apk
-        path: turnsofwar.apk          
+        path: turnsofwar.apk
     - name: Upload Release
       uses: marvinpinto/action-automatic-releases@latest
       with:
